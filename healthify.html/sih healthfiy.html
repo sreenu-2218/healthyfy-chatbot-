@@ -1,0 +1,2966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HEALTHIFY - AI Healthcare Assistant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            /* Light theme variables */
+            --primary: #14b8a6;
+            --primary-dark: #0891b2;
+            --secondary: #667eea;
+            --secondary-dark: #764ba2;
+            --background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            --surface: #ffffff;
+            --surface-alt: #f8fafc;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border: #e2e8f0;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --message-user-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --message-user-text: #ffffff;
+            --message-bot-bg: #ffffff;
+            --message-bot-text: #1e293b;
+            --sidebar-bg: linear-gradient(180deg, #14b8a6 0%, #0891b2 100%);
+            --sidebar-text: #ffffff;
+            --input-bg: #f8fafc;
+            --input-border: #e2e8f0;
+            --emergency-bg: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            --emergency-text: #ffffff;
+            --disclaimer-bg: #fef3c7;
+            --disclaimer-text: #92400e;
+            --disclaimer-border: #f59e0b;
+            --suggestion-bg: linear-gradient(135deg, #14b8a6 0%, #0891b2 100%);
+            --suggestion-text: #ffffff;
+            --nav-item-hover: rgba(255, 255, 255, 0.1);
+            --nav-item-active: rgba(255, 255, 255, 0.2);
+            --status-dot: #10b981;
+            --severity-low-bg: #dcfce7;
+            --severity-low-text: #166534;
+            --severity-medium-bg: #fef3c7;
+            --severity-medium-text: #92400e;
+            --severity-high-bg: #fee2e2;
+            --severity-high-text: #991b1b;
+            --scrollbar-track: #f1f5f9;
+            --scrollbar-thumb: #cbd5e1;
+            --scrollbar-thumb-hover: #94a3b8;
+            --typing-dot: #14b8a6;
+            --overlay-bg: rgba(0, 0, 0, 0.5);
+            --header-bg: linear-gradient(90deg, #f8fafc 0%, #e2e8f0 100%);
+            --button-hover-bg: #0891b2;
+            --button-active-bg: #0e7490;
+            --card-hover-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --analytics-bg: #f8fafc;
+            --analytics-card-bg: #ffffff;
+            --analytics-text: #1e293b;
+            --analytics-border: #e2e8f0;
+            --auth-bg: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            --auth-card-bg: #ffffff;
+            --auth-text: #1e293b;
+            --auth-input-bg: #f8fafc;
+            --auth-input-border: #e2e8f0;
+            --auth-button-bg: #14b8a6;
+            --auth-button-hover: #0891b2;
+            --auth-link: #14b8a6;
+            --auth-error: #ef4444;
+            --auth-success: #10b981;
+        }
+
+        [data-theme="dark"] {
+            /* Dark theme variables */
+            --primary: #2dd4bf;
+            --primary-dark: #06b6d4;
+            --secondary: #818cf8;
+            --secondary-dark: #7c3aed;
+            --background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            --surface: #1e293b;
+            --surface-alt: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border: #334155;
+            --shadow: rgba(0, 0, 0, 0.3);
+            --message-user-bg: linear-gradient(135deg, #818cf8 0%, #7c3aed 100%);
+            --message-user-text: #ffffff;
+            --message-bot-bg: #334155;
+            --message-bot-text: #f1f5f9;
+            --sidebar-bg: linear-gradient(180deg, #0f766e 0%, #0891b2 100%);
+            --sidebar-text: #f1f5f9;
+            --input-bg: #334155;
+            --input-border: #475569;
+            --emergency-bg: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+            --emergency-text: #ffffff;
+            --disclaimer-bg: #78350f;
+            --disclaimer-text: #fef3c7;
+            --disclaimer-border: #b45309;
+            --suggestion-bg: linear-gradient(135deg, #0d9488 0%, #0891b2 100%);
+            --suggestion-text: #ffffff;
+            --nav-item-hover: rgba(255, 255, 255, 0.1);
+            --nav-item-active: rgba(255, 255, 255, 0.2);
+            --status-dot: #10b981;
+            --severity-low-bg: #064e3b;
+            --severity-low-text: #a7f3d0;
+            --severity-medium-bg: #78350f;
+            --severity-medium-text: #fef3c7;
+            --severity-high-bg: #7f1d1d;
+            --severity-high-text: #fee2e2;
+            --scrollbar-track: #1e293b;
+            --scrollbar-thumb: #475569;
+            --scrollbar-thumb-hover: #64748b;
+            --typing-dot: #2dd4bf;
+            --overlay-bg: rgba(0, 0, 0, 0.7);
+            --header-bg: linear-gradient(90deg, #1e293b 0%, #334155 100%);
+            --button-hover-bg: #0e7490;
+            --button-active-bg: #155e75;
+            --card-hover-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            --analytics-bg: #1e293b;
+            --analytics-card-bg: #334155;
+            --analytics-text: #f1f5f9;
+            --analytics-border: #475569;
+            --auth-bg: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            --auth-card-bg: #334155;
+            --auth-text: #f1f5f9;
+            --auth-input-bg: #334155;
+            --auth-input-border: #475569;
+            --auth-button-bg: #2dd4bf;
+            --auth-button-hover: #06b6d4;
+            --auth-link: #2dd4bf;
+            --auth-error: #ef4444;
+            --auth-success: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--background);
+            height: 100vh;
+            overflow: hidden;
+            color: var(--text-primary);
+        }
+
+        /* Authentication Pages */
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: var(--auth-bg);
+            padding: 20px;
+        }
+
+        .auth-card {
+            background: var(--auth-card-bg);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px var(--shadow);
+            width: 100%;
+            max-width: 400px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .auth-logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 32px;
+            color: white;
+        }
+
+        .auth-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--auth-text);
+            margin-bottom: 8px;
+        }
+
+        .auth-subtitle {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+        }
+
+        .auth-form {
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--auth-text);
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--auth-input-border);
+            border-radius: 12px;
+            background: var(--auth-input-bg);
+            color: var(--auth-text);
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1);
+        }
+
+        .form-input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .auth-button {
+            width: 100%;
+            padding: 14px;
+            background: var(--auth-button-bg);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .auth-button:hover {
+            background: var(--auth-button-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(20, 184, 166, 0.4);
+        }
+
+        .auth-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .auth-link {
+            color: var(--auth-link);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .auth-link:hover {
+            color: var(--auth-button-hover);
+        }
+
+        .auth-error {
+            color: var(--auth-error);
+            font-size: 14px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .auth-success {
+            color: var(--auth-success);
+            font-size: 14px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .auth-divider {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+            color: var(--text-secondary);
+        }
+
+        .auth-divider::before,
+        .auth-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--auth-input-border);
+        }
+
+        .auth-divider span {
+            padding: 0 15px;
+            font-size: 14px;
+        }
+
+        /* Role Selection */
+        .role-selection {
+            margin-top: 30px;
+        }
+
+        .role-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--auth-text);
+            margin-bottom: 20px;
+        }
+
+        .role-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .role-card {
+            background: var(--auth-input-bg);
+            border: 2px solid var(--auth-input-border);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .role-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(20, 184, 166, 0.2);
+        }
+
+        .role-card.selected {
+            border-color: var(--primary);
+            background: rgba(20, 184, 166, 0.1);
+        }
+
+        .role-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .role-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--auth-text);
+            margin-bottom: 5px;
+        }
+
+        .role-description {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* Main App Container */
+        .app-container {
+            display: none;
+            height: 100vh;
+        }
+
+        .app-container.active {
+            display: block;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px var(--shadow);
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .theme-toggle:active {
+            transform: scale(0.95);
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 300px;
+            background: var(--sidebar-bg);
+            color: var(--sidebar-text);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sidebar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .logo-section {
+            padding: 30px 20px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 32px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo-subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .user-info {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            margin: 0 20px 20px;
+            border-radius: 12px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-size: 24px;
+        }
+
+        .user-name {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .user-role {
+            font-size: 12px;
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+
+        .logout-button {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .logout-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .nav-menu {
+            flex: 1;
+            padding: 20px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+            margin: 5px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: var(--nav-item-hover);
+            transition: width 0.3s ease;
+            z-index: -1;
+        }
+
+        .nav-item:hover::before {
+            width: 100%;
+        }
+
+        .nav-item:hover {
+            border-left-color: rgba(255, 255, 255, 0.5);
+            transform: translateX(5px);
+        }
+
+        .nav-item.active {
+            background: var(--nav-item-active);
+            border-left-color: white;
+        }
+
+        .nav-icon {
+            font-size: 20px;
+            margin-right: 15px;
+            width: 24px;
+            text-align: center;
+        }
+
+        .nav-text {
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .sidebar-footer {
+            padding: 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        .health-tip {
+            font-size: 12px;
+            opacity: 0.8;
+            line-height: 1.4;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: var(--surface);
+            position: relative;
+        }
+
+        .page {
+            display: none;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        .header {
+            background: var(--header-bg);
+            padding: 20px 30px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+        }
+
+        .header-icon {
+            font-size: 28px;
+            margin-right: 12px;
+            color: var(--primary);
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--status-dot);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Chat Styles */
+        .chat-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .quick-suggestions {
+            padding: 20px 30px;
+            background: var(--surface-alt);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .suggestions-title {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .suggestions-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .suggestion-chip {
+            background: var(--suggestion-bg);
+            color: var(--suggestion-text);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .suggestion-chip::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .suggestion-chip:hover::before {
+            transform: translateY(0);
+        }
+
+        .suggestion-chip:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(20, 184, 166, 0.4);
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px 30px;
+            overflow-y: auto;
+            background: var(--background);
+            position: relative;
+        }
+
+        .chat-messages::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="rgba(148,163,184,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23dots)"/></svg>');
+            pointer-events: none;
+        }
+
+        .message {
+            display: flex;
+            margin-bottom: 20px;
+            animation: slideIn 0.3s ease-out;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            margin: 0 12px;
+            flex-shrink: 0;
+        }
+
+        .user .message-avatar {
+            background: var(--message-user-bg);
+            color: var(--message-user-text);
+            order: 2;
+        }
+
+        .bot .message-avatar {
+            background: var(--message-bot-bg);
+            color: var(--primary);
+        }
+
+        .message-content {
+            max-width: 70%;
+            background: var(--message-bot-bg);
+            padding: 16px 20px;
+            border-radius: 20px;
+            box-shadow: 0 2px 12px var(--shadow);
+            position: relative;
+        }
+
+        .user .message-content {
+            background: var(--message-user-bg);
+            color: var(--message-user-text);
+            border-bottom-right-radius: 8px;
+        }
+
+        .bot .message-content {
+            border-bottom-left-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .message-text {
+            line-height: 1.5;
+            font-size: 15px;
+        }
+
+        .message-time {
+            font-size: 11px;
+            opacity: 0.7;
+            margin-top: 8px;
+            text-align: right;
+        }
+
+        .bot .message-time {
+            color: var(--text-secondary);
+        }
+
+        .severity-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-top: 8px;
+        }
+
+        .severity-low {
+            background: var(--severity-low-bg);
+            color: var(--severity-low-text);
+        }
+
+        .severity-medium {
+            background: var(--severity-medium-bg);
+            color: var(--severity-medium-text);
+        }
+
+        .severity-high {
+            background: var(--severity-high-bg);
+            color: var(--severity-high-text);
+        }
+
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            padding: 16px 20px;
+            background: var(--message-bot-bg);
+            border-radius: 20px;
+            border-bottom-left-radius: 8px;
+            box-shadow: 0 2px 12px var(--shadow);
+            border-left: 4px solid var(--primary);
+            max-width: 70%;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--typing-dot);
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% {
+                transform: translateY(0);
+                opacity: 0.4;
+            }
+            30% {
+                transform: translateY(-10px);
+                opacity: 1;
+            }
+        }
+
+        /* Chat Input */
+        .chat-input {
+            padding: 20px 30px;
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+        }
+
+        .input-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--input-bg);
+            border-radius: 25px;
+            padding: 8px;
+            border: 2px solid var(--input-border);
+            transition: all 0.3s ease;
+        }
+
+        .input-container:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1);
+        }
+
+        .message-input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 12px 16px;
+            font-size: 15px;
+            outline: none;
+            color: var(--text-primary);
+        }
+
+        .message-input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .input-button {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .voice-button {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+        }
+
+        .voice-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+        }
+
+        .voice-button.listening {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            animation: pulse 1s infinite;
+        }
+
+        .send-button {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+        }
+
+        .send-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(20, 184, 166, 0.4);
+        }
+
+        .send-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Clear Chat Button */
+        .clear-chat-button {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 8px 16px;
+            background: var(--surface);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .clear-chat-button:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(20, 184, 166, 0.4);
+        }
+
+        /* History Page */
+        .history-content {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .history-controls {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            padding: 12px 16px;
+            border: 2px solid var(--input-border);
+            border-radius: 12px;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s ease;
+            background: var(--input-bg);
+            color: var(--text-primary);
+        }
+
+        .search-box:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1);
+        }
+
+        .export-button {
+            padding: 12px 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .export-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(20, 184, 166, 0.4);
+        }
+
+        .history-item {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px var(--shadow);
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .history-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--card-hover-shadow);
+        }
+
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .history-sender {
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .history-time {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .history-text {
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        /* Contact/Emergency Page */
+        .contact-content {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            min-height: 150vh; /* Made the emergency page longer */
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .contact-card {
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 16px var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--card-hover-shadow);
+        }
+
+        .emergency-card {
+            background: var(--emergency-bg);
+            color: var(--emergency-text);
+        }
+
+        .contact-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .contact-icon {
+            font-size: 24px;
+            margin-right: 12px;
+        }
+
+        .contact-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .contact-info {
+            space-y: 12px;
+        }
+
+        .contact-item {
+            margin-bottom: 12px;
+        }
+
+        .contact-label {
+            font-size: 12px;
+            opacity: 0.8;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .contact-value {
+            font-size: 16px;
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        .emergency-button {
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--emergency-text);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 12px 24px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 12px;
+        }
+
+        .emergency-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .disclaimer {
+            background: var(--disclaimer-bg);
+            border: 2px solid var(--disclaimer-border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 24px;
+        }
+
+        .disclaimer-title {
+            font-weight: 600;
+            color: var(--disclaimer-text);
+            margin-bottom: 8px;
+        }
+
+        .disclaimer-text {
+            color: var(--disclaimer-text);
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        /* Emergency Sections */
+        .emergency-section {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border);
+        }
+
+        .emergency-section-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .emergency-section-title .emergency-icon {
+            font-size: 28px;
+            margin-right: 12px;
+            color: var(--primary);
+        }
+
+        .emergency-tips {
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 16px var(--shadow);
+            margin-bottom: 24px;
+        }
+
+        .emergency-tip-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .emergency-tip-list {
+            list-style: none;
+        }
+
+        .emergency-tip-item {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .emergency-tip-item:last-child {
+            border-bottom: none;
+        }
+
+        .emergency-tip-icon {
+            color: var(--primary);
+            margin-right: 12px;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .emergency-tip-text {
+            font-size: 15px;
+            line-height: 1.5;
+            color: var(--text-primary);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                border-radius: 0;
+                height: 100vh;
+            }
+
+            .sidebar {
+                width: 250px;
+                position: fixed;
+                left: -250px;
+                top: 0;
+                height: 100vh;
+                z-index: 1000;
+                transition: left 0.3s ease;
+            }
+
+            .sidebar.open {
+                left: 0;
+            }
+
+            .main-content {
+                width: 100%;
+            }
+
+            .header {
+                padding: 15px 20px;
+            }
+
+            .header-title {
+                font-size: 20px;
+            }
+
+            .chat-messages {
+                padding: 15px 20px;
+            }
+
+            .message-content {
+                max-width: 85%;
+            }
+
+            .quick-suggestions {
+                padding: 15px 20px;
+            }
+
+            .chat-input {
+                padding: 15px 20px;
+            }
+
+            .mobile-menu {
+                display: block;
+                background: none;
+                border: none;
+                font-size: 24px;
+                color: var(--text-primary);
+                cursor: pointer;
+            }
+
+            .auth-card {
+                padding: 30px 20px;
+            }
+
+            .role-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-content {
+                min-height: 120vh; /* Adjusted for mobile */
+            }
+        }
+
+        .mobile-menu {
+            display: none;
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--overlay-bg);
+            z-index: 999;
+        }
+
+        .overlay.show {
+            display: block;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--scrollbar-track);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--scrollbar-thumb);
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--scrollbar-thumb-hover);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--surface);
+            color: var(--text-primary);
+            padding: 16px 24px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px var(--shadow);
+            z-index: 1001;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+
+        /* Settings Panel */
+        .settings-panel {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 10px 30px var(--shadow);
+            z-index: 1002;
+            width: 90%;
+            max-width: 400px;
+            display: none;
+        }
+
+        .settings-panel.show {
+            display: block;
+        }
+
+        .settings-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .settings-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .close-settings {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close-settings:hover {
+            color: var(--text-primary);
+        }
+
+        .settings-section {
+            margin-bottom: 20px;
+        }
+
+        .settings-label {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .settings-select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--input-bg);
+            color: var(--text-primary);
+            font-size: 14px;
+        }
+
+        .settings-toggle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 26px;
+            background: var(--border);
+            border-radius: 13px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .toggle-switch.active {
+            background: var(--primary);
+        }
+
+        .toggle-slider {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+
+        .toggle-switch.active .toggle-slider {
+            transform: translateX(24px);
+        }
+
+        /* Settings Button */
+        .settings-button {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--surface);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .settings-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Copy Button */
+        .copy-button {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--text-primary);
+            border: none;
+            border-radius: 4px;
+            width: 24px;
+            height: 24px;
+            font-size: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .message-content:hover .copy-button {
+            opacity: 1;
+        }
+
+        .copy-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Speak Button */
+        .speak-button {
+            position: absolute;
+            top: 8px;
+            right: 36px;
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--text-primary);
+            border: none;
+            border-radius: 4px;
+            width: 24px;
+            height: 24px;
+            font-size: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .bot .message-content:hover .speak-button {
+            opacity: 1;
+        }
+
+        .speak-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Loading Animation */
+        .loading-animation {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Authentication Pages -->
+    <div id="authContainer" class="auth-container">
+        <div class="auth-card">
+            <div class="auth-logo">🏥</div>
+            <h1 class="auth-title">Welcome to HEALTHIFY</h1>
+            <p class="auth-subtitle">Your AI Healthcare Assistant</p>
+            
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" id="loginEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" id="loginPassword" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="auth-button">Sign In</button>
+                <div class="auth-error" id="loginError"></div>
+                <div class="auth-success" id="loginSuccess"></div>
+            </form>
+            
+            <div class="auth-divider">
+                <span>OR</span>
+            </div>
+            
+            <!-- Signup Form -->
+            <form id="signupForm" class="auth-form" style="display: none;">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-input" id="signupName" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" id="signupEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" id="signupPassword" placeholder="Create a password" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Confirm Password</label>
+                    <input type="password" class="form-input" id="signupConfirmPassword" placeholder="Confirm your password" required>
+                </div>
+                <button type="submit" class="auth-button">Sign Up</button>
+                <div class="auth-error" id="signupError"></div>
+                <div class="auth-success" id="signupSuccess"></div>
+            </form>
+            
+            <div class="auth-links">
+                <a href="#" id="showSignup" class="auth-link">Don't have an account? Sign up</a>
+                <a href="#" id="showLogin" class="auth-link" style="display: none;">Already have an account? Sign in</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Role Selection Page -->
+    <div id="roleSelectionContainer" class="auth-container" style="display: none;">
+        <div class="auth-card">
+            <div class="auth-logo">🏥</div>
+            <h1 class="auth-title">Select Your Role</h1>
+            <p class="auth-subtitle">Choose how you'll be using HEALTHIFY</p>
+            
+            <div class="role-selection">
+                <div class="role-options">
+                    <div class="role-card" onclick="selectRole('patient')">
+                        <div class="role-icon">👤</div>
+                        <div class="role-name">Patient</div>
+                        <div class="role-description">Get health advice and consultations</div>
+                    </div>
+                    <div class="role-card" onclick="selectRole('doctor')">
+                        <div class="role-icon">👨‍⚕️</div>
+                        <div class="role-name">Doctor</div>
+                        <div class="role-description">Access professional tools and resources</div>
+                    </div>
+                </div>
+                <button class="auth-button" id="continueButton" disabled>Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="appContainer" class="app-container">
+        <div class="overlay" id="overlay"></div>
+        
+        <div class="container">
+            <!-- Sidebar -->
+            <div class="sidebar" id="sidebar">
+                <div class="logo-section">
+                    <div class="logo">🏥</div>
+                    <div class="logo-title">HEALTHIFY</div>
+                    <div class="logo-subtitle">AI Healthcare Assistant</div>
+                </div>
+                
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">👤</div>
+                    <div class="user-name" id="userName">User</div>
+                    <div class="user-role" id="userRole">Role</div>
+                    <button class="logout-button" onclick="logout()">Logout</button>
+                </div>
+                
+                <div class="nav-menu">
+                    <div class="nav-item active" onclick="showPage('home')">
+                        <div class="nav-icon"><i class="fas fa-comments"></i></div>
+                        <div class="nav-text">Chat</div>
+                    </div>
+                    <div class="nav-item" onclick="showPage('history')">
+                        <div class="nav-icon"><i class="fas fa-history"></i></div>
+                        <div class="nav-text">History</div>
+                    </div>
+                    <div class="nav-item" onclick="showPage('contact')">
+                        <div class="nav-icon"><i class="fas fa-phone-alt"></i></div>
+                        <div class="nav-text">Emergency</div>
+                    </div>
+                </div>
+                
+                <div class="sidebar-footer">
+                    <div class="health-tip">
+                        💡 Remember: This AI provides general guidance. Always consult healthcare professionals for medical advice.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="main-content">
+                <!-- Home/Chat Page -->
+                <div class="page active" id="home">
+                    <div class="header">
+                        <button class="mobile-menu" onclick="toggleSidebar()">☰</button>
+                        <div class="header-title">
+                            <div class="header-icon"><i class="fas fa-stethoscope"></i></div>
+                            Health Consultation
+                        </div>
+                        <div class="status-indicator">
+                            <div class="status-dot"></div>
+                            <span>AI Doctor Online</span>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-container">
+                        <button class="clear-chat-button" onclick="clearChat()">
+                            <i class="fas fa-trash"></i> Clear Chat
+                        </button>
+                        
+                        <div class="quick-suggestions">
+                            <div class="suggestions-title">Quick Health Topics</div>
+                            <div class="suggestions-grid">
+                                <button class="suggestion-chip" onclick="sendSuggestion('I have a fever and headache')">🤒 Fever & Headache</button>
+                                <button class="suggestion-chip" onclick="sendSuggestion('What should I eat when sick?')">🍲 Nutrition Advice</button>
+                                <button class="suggestion-chip" onclick="sendSuggestion('How to manage stress?')">😌 Stress Management</button>
+                                <button class="suggestion-chip" onclick="sendSuggestion('Exercise recommendations')">🏃‍♂️ Exercise Tips</button>
+                                <button class="suggestion-chip" onclick="sendSuggestion('Sleep problems')">😴 Sleep Issues</button>
+                                <button class="suggestion-chip" onclick="sendSuggestion('Chest pain symptoms')">❤️ Heart Health</button>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="message bot">
+                                <div class="message-avatar">🤖</div>
+                                <div class="message-content">
+                                    <button class="speak-button" onclick="speakMessage(this)" title="Speak"><i class="fas fa-volume-up"></i></button>
+                                    <button class="copy-button" onclick="copyMessage(this)" title="Copy"><i class="fas fa-copy"></i></button>
+                                    <div class="message-text">
+                                        Hello! I'm HealthNova, your AI healthcare assistant. I'm here to provide general health guidance and answer your medical questions. How can I help you today?
+                                    </div>
+                                    <div class="message-time" id="initialTime"></div>
+                                    <div class="severity-badge severity-low">General</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-input">
+                            <div class="input-container">
+                                <input type="text" class="message-input" id="messageInput" placeholder="Describe your symptoms or ask a health question...">
+                                <button class="input-button voice-button" id="voiceButton" onclick="toggleVoiceInput()"><i class="fas fa-microphone"></i></button>
+                                <button class="input-button send-button" id="sendButton" onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- History Page -->
+                <div class="page" id="history">
+                    <div class="header">
+                        <button class="mobile-menu" onclick="toggleSidebar()">☰</button>
+                        <div class="header-title">
+                            <div class="header-icon"><i class="fas fa-file-medical"></i></div>
+                            Chat History
+                        </div>
+                    </div>
+                    
+                    <div class="history-content">
+                        <div class="history-controls">
+                            <input type="text" class="search-box" id="searchBox" placeholder="Search your health conversations..." onkeyup="filterHistory()">
+                            <button class="export-button" onclick="exportHistory()"><i class="fas fa-download"></i> Export History</button>
+                        </div>
+                        <div id="historyList"></div>
+                    </div>
+                </div>
+
+                <!-- Contact/Emergency Page -->
+                <div class="page" id="contact">
+                    <div class="header">
+                        <button class="mobile-menu" onclick="toggleSidebar()">☰</button>
+                        <div class="header-title">
+                            <div class="header-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                            Emergency Contacts
+                        </div>
+                    </div>
+                    
+                    <div class="contact-content">
+                        <div class="contact-grid">
+                            <div class="contact-card emergency-card">
+                                <div class="contact-header">
+                                    <div class="contact-icon"><i class="fas fa-ambulance"></i></div>
+                                    <div class="contact-title">Emergency Services</div>
+                                </div>
+                                <div class="contact-info">
+                                    <div class="contact-item">
+                                        <div class="contact-label">Emergency Hotline</div>
+                                        <div class="contact-value">7661933569</div>
+                                    </div>
+                                    <div class="contact-item">
+                                        <div class="contact-label">Poison Control</div>
+                                        <div class="contact-value">6305688791</div>
+                                    </div>
+                                </div>
+                                <a href="tel:911" class="emergency-button"><i class="fas fa-phone"></i> Call Emergency</a>
+                            </div>
+                            
+                            <div class="contact-card">
+                                <div class="contact-header">
+                                    <div class="contact-icon"><i class="fas fa-hospital"></i></div>
+                                    <div class="contact-title">Medical Support</div>
+                                </div>
+                                <div class="contact-info">
+                                    <div class="contact-item">
+                                        <div class="contact-label">General Inquiries</div>
+                                        <div class="contact-value">8498908412</div>
+                                    </div>
+                                    <div class="contact-item">
+                                        <div class="contact-label">Email Support</div>
+                                        <div class="contact-value">shaiklatheef247@gmail.com</div>
+                                    </div>
+                                    <div class="contact-item">
+                                        <div class="contact-label">Hours</div>
+                                        <div class="contact-value">24/7 Available</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-card">
+                                <div class="contact-header">
+                                    <div class="contact-icon"><i class="fas fa-user-md"></i></div>
+                                    <div class="contact-title">Healthcare Network</div>
+                                </div>
+                                <div class="contact-info">
+                                    <div class="contact-item">
+                                        <div class="contact-label">Find Doctors</div>
+                                        <div class="contact-value">Nearby Clinics</div>
+                                    </div>
+                                    <div class="contact-item">
+                                        <div class="contact-label">Telehealth</div>
+                                        <div class="contact-value">Virtual Consultations</div>
+                                    </div>
+                                    <div class="contact-item">
+                                        <div class="contact-label">Specialists</div>
+                                        <div class="contact-value">Referral Network</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Emergency First Aid Section -->
+                        <div class="emergency-section">
+                            <h2 class="emergency-section-title">
+                                <span class="emergency-icon"><i class="fas fa-first-aid"></i></span>
+                                Emergency First Aid
+                            </h2>
+                            
+                            <div class="emergency-tips">
+                                <h3 class="emergency-tip-title">CPR (Cardiopulmonary Resuscitation)</h3>
+                                <ul class="emergency-tip-list">
+                                    <li class="emergency-tip-item">
+                                        <div class="emergency-tip-icon"><i class="fas fa-check-circle"></i></div>
+                                        <div class="emergency-tip-text">Check for responsiveness and call 911 immediately</div>
+                                    </li>
+                                    <li class="emergency-tip-item">
+                                        <div class="emergency-tip-icon"><i class="fas fa-check-circle"></i></div>
+                                        <div class="emergency-tip-text">Place the person on their back on a firm surface</div>
+                                    </li>
+                                    <li class="emergency-tip-item">
+                                        <div class="emergency-tip-icon"><i class="fas fa-check-circle"></i></div>
+                                        <div class="emergency-tip-text">Kneel beside the person and place the heel of one hand on the center of the chest</div>
+                                    </li>
+                                    <li class="emergency-tip-item">
+                                        <div class="emergency-tip-icon"><i class="fas fa-check-circle"></i></div>
+                                        <div class="emergency-tip-text">Push hard and fast at a rate of 100-120 compressions per minute</div>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="emergency-tips">
+                                <h3 class="emergency-tip-title">Choking (Heimlich Maneuver)</h3>
+                                <ul class="emergency-tip-list">
+                                    <li class="emergency-tip-item">
+                                        <div class="emergency-tip-icon"><i class="fas fa-check-circle"></i></div>
+                                        <div class="emergency-tip-text">Stand behind the person and wrap your arms around their waist</div>
+                                    </li>
+                                    <li class="emergency-tip-item">
+                                        <div class="emergency-tip-icon"><i class="fas fa-check-circle"></i></div>
+                                        <div class="emergency-tip-text">Make a fist with one hand and place it slightly above the navel</div>
+                                    </li>
+                                    <li class="emergency-tip-item">
+                                        <div class="emergency-tip-icon"><i class="fas fa-check-circle"></i></div>
+                                        <div class="emergency-tip-text">Grasp your fist with the other hand and press hard into the abdomen with a quick, upward thrust</div>
+                                    </li>
+                                    <li class="emergency-tip-item">
+                                        <div class="emergency-tip-icon"><i class="fas fa-check-circle"></i></div>
+                                        <div class="emergency-tip-text">Repeat until the object is dislodged or emergency help arrives</div>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="emergency-tips">
+                                <h3 class="emergency-tip-title">Severe Bleeding</h3>
+                                <ul class="emergency-tip-list">
+                                    <li class="emergency-tip-item">
+                                        <div class="emergency-tip-icon"><i class="fas fa-check-circle"></i></div>
+                                        <div class="emergency-tip-text">Remove any clothing or debris on the wound</div>
+                                    </li>
+                                    <li class="emergency-tip-item">
+                                        <div class="emergency-tip-icon"><i class="fas fa-check-circle"></i></div>
+                                        <div class="emergency-tip-text">Apply direct pressure with a sterile bandage or clean cloth</div>
+                                    </li>
+                                    <li class="emergency-tip-item">
+                                        <div class="emergency-tip-icon"><i class="fas fa-check-circle"></i></div>
+                                        <div class="emergency-tip-text">If blood soaks through, add more bandages and continue applying pressure</div>
+                                    </li>
+                                    <li class="emergency-tip-item">
+                                        <div class="emergency-tip-icon"><i class="fas fa-check-circle"></i></div>
+                                        <div class="emergency-tip-text">Elevate the injured area if possible and call 911</div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <!-- Emergency Preparedness Section -->
+                        <div class="emergency-section">
+                            <h2 class="emergency-section-title">
+                                <span class="emergency-icon"><i class="fas fa-shield-alt"></i></span>
+                                Emergency Preparedness
+                            </h2>
+                            
+                            <div class="emergency-tips">
+                                <h3 class="emergency-tip-title">Create an Emergency Kit</h3>
+                                <ul class="emergency-tip-list">
+                                    <li class="emergency-tip-item">
+                                        <div class="emergency-tip-icon"><i class="fas fa-check-circle"></i></div>
+                                        <div class="emergency-tip-text">Water (one gallon per person per day for at least three days)</div>
+                                    </li>
+                                    <li class="emergency-tip-item">
+                                        <div class="emergency-tip-icon"><i class="fas fa-check-circle"></i></div>
+                                        <div class="emergency-tip-text">Non-perishable food (at least a three-day supply)</div>
+                                    </li>
+                                    <li class="emergency-tip-item">
+                                        <div class="emergency-tip-icon"><i class="fas fa-check-circle"></i></div>
+                                        <div class="emergency-tip-text">First aid kit and prescription medications</div>
+                                    </li>
+                                    <li class="emergency-tip-item">
+                                        <div class="emergency-tip-icon"><i class="fas fa-check-circle"></i></div>
+                                        <div class="emergency-tip-text">Flashlight, extra batteries, and emergency radio</div>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="emergency-tips">
+                                <h3 class="emergency-tip-title">Emergency Plan</h3>
+                                <ul class="emergency-tip-list">
+                                    <li class="emergency-tip-item">
+                                        <div class="emergency-tip-icon"><i class="fas fa-check-circle"></i></div>
+                                        <div class="emergency-tip-text">Establish a family communication plan</div>
+                                    </li>
+                                    <li class="emergency-tip-item">
+                                        <div class="emergency-tip-icon"><i class="fas fa-check-circle"></i></div>
+                                        <div class="emergency-tip-text">Identify safe meeting places inside and outside your home</div>
+                                    </li>
+                                    <li class="emergency-tip-item">
+                                        <div class="emergency-tip-icon"><i class="fas fa-check-circle"></i></div>
+                                        <div class="emergency-tip-text">Know the emergency plans at work, school, and other places your family spends time</div>
+                                    </li>
+                                    <li class="emergency-tip-item">
+                                        <div class="emergency-tip-icon"><i class="fas fa-check-circle"></i></div>
+                                        <div class="emergency-tip-text">Practice evacuation routes regularly</div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <!-- Mental Health Crisis Section -->
+                        <div class="emergency-section">
+                            <h2 class="emergency-section-title">
+                                <span class="emergency-icon"><i class="fas fa-brain"></i></span>
+                                Mental Health Crisis
+                            </h2>
+                            
+                            <div class="emergency-tips">
+                                <h3 class="emergency-tip-title">Crisis Hotlines</h3>
+                                <ul class="emergency-tip-list">
+                                    <li class="emergency-tip-item">
+                                        <div class="emergency-tip-icon"><i class="fas fa-phone"></i></div>
+                                        <div class="emergency-tip-text">National Suicide Prevention Lifeline: 988</div>
+                                    </li>
+                                    <li class="emergency-tip-item">
+                                        <div class="emergency-tip-icon"><i class="fas fa-phone"></i></div>
+                                        <div class="emergency-tip-text">Crisis Text Line: Text HOME to 741741</div>
+                                    </li>
+                                    <li class="emergency-tip-item">
+                                        <div class="emergency-tip-icon"><i class="fas fa-phone"></i></div>
+                                        <div class="emergency-tip-text">SAMHSA's National Helpline: 1-800-662-4357</div>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="emergency-tips">
+                                <h3 class="emergency-tip-title">How to Help</h3>
+                                <ul class="emergency-tip-list">
+                                    <li class="emergency-tip-item">
+                                        <div class="emergency-tip-icon"><i class="fas fa-check-circle"></i></div>
+                                        <div class="emergency-tip-text">Stay with the person and listen without judgment</div>
+                                    </li>
+                                    <li class="emergency-tip-item">
+                                        <div class="emergency-tip-icon"><i class="fas fa-check-circle"></i></div>
+                                        <div class="emergency-tip-text">Ask directly about suicidal thoughts</div>
+                                    </li>
+                                    <li class="emergency-tip-item">
+                                        <div class="emergency-tip-icon"><i class="fas fa-check-circle"></i></div>
+                                        <div class="emergency-tip-text">Remove potential means of self-harm</div>
+                                    </li>
+                                    <li class="emergency-tip-item">
+                                        <div class="emergency-tip-icon"><i class="fas fa-check-circle"></i></div>
+                                        <div class="emergency-tip-text">Call 911 or take the person to the nearest emergency room</div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="disclaimer">
+                            <div class="disclaimer-title">⚠️ Important Medical Disclaimer</div>
+                            <div class="disclaimer-text">
+                                HEALTHIFY provides general health information and is not a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of your physician or other qualified health provider with any questions you may have regarding a medical condition. Never disregard professional medical advice or delay in seeking it because of something you have read here.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
+        <i class="fas fa-moon" id="themeIcon"></i>
+    </button>
+
+    <!-- Settings Button -->
+    <button class="settings-button" onclick="toggleSettings()">
+        <i class="fas fa-cog"></i>
+    </button>
+
+    <!-- Settings Panel -->
+    <div class="settings-panel" id="settingsPanel">
+        <div class="settings-header">
+            <div class="settings-title">Settings</div>
+            <button class="close-settings" onclick="toggleSettings()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="settings-section">
+            <div class="settings-label">Voice Speed</div>
+            <select class="settings-select" id="voiceSpeed">
+                <option value="0.7">Slow</option>
+                <option value="0.9" selected>Normal</option>
+                <option value="1.1">Fast</option>
+                <option value="1.3">Very Fast</option>
+            </select>
+        </div>
+        
+        <div class="settings-section">
+            <div class="settings-label">Auto-speak Responses</div>
+            <div class="settings-toggle">
+                <div class="toggle-switch" id="autoSpeakToggle" onclick="toggleAutoSpeak()">
+                    <div class="toggle-slider"></div>
+                </div>
+                <span>Enable</span>
+            </div>
+        </div>
+        
+        <div class="settings-section">
+            <div class="settings-label">Save Chat History</div>
+            <div class="settings-toggle">
+                <div class="toggle-switch active" id="saveHistoryToggle" onclick="toggleSaveHistory()">
+                    <div class="toggle-slider"></div>
+                </div>
+                <span>Enable</span>
+            </div>
+        </div>
+        
+        <div class="settings-section">
+            <div class="settings-label">Collect Analytics</div>
+            <div class="settings-toggle">
+                <div class="toggle-switch active" id="collectAnalyticsToggle" onclick="toggleCollectAnalytics()">
+                    <div class="toggle-slider"></div>
+                </div>
+                <span>Enable</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // Global variables
+        let chatHistory = [];
+        let isListening = false;
+        let recognition = null;
+        let currentPage = 'home';
+        let currentTheme = 'light';
+        let autoSpeak = false;
+        let saveHistory = true;
+        let collectAnalytics = true;
+        let searchAnalytics = [];
+        let topicsChart = null;
+        let trendsChart = null;
+        let currentUser = null;
+        let selectedRole = null;
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuthStatus();
+            checkThemePreference();
+            loadSettings();
+            initializeEventListeners();
+        });
+
+        function initializeEventListeners() {
+            // Login form
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                handleLogin();
+            });
+
+            // Signup form
+            document.getElementById('signupForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                handleSignup();
+            });
+
+            // Show signup link
+            document.getElementById('showSignup').addEventListener('click', function(e) {
+                e.preventDefault();
+                showSignupForm();
+            });
+
+            // Show login link
+            document.getElementById('showLogin').addEventListener('click', function(e) {
+                e.preventDefault();
+                showLoginForm();
+            });
+
+            // Continue button for role selection
+            document.getElementById('continueButton').addEventListener('click', function() {
+                if (selectedRole) {
+                    completeRegistration();
+                }
+            });
+
+            // Add enter key listener for message input
+            document.getElementById('messageInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+
+            // Update voice speed when changed
+            document.getElementById('voiceSpeed').addEventListener('change', function() {
+                localStorage.setItem('healthify-voice-speed', this.value);
+            });
+        }
+
+        // Authentication Functions
+        function checkAuthStatus() {
+            const user = localStorage.getItem('healthify-user');
+            if (user) {
+                currentUser = JSON.parse(user);
+                if (currentUser.role) {
+                    showApp();
+                } else {
+                    showRoleSelection();
+                }
+            } else {
+                showAuthPage();
+            }
+        }
+
+        function showAuthPage() {
+            document.getElementById('authContainer').style.display = 'flex';
+            document.getElementById('roleSelectionContainer').style.display = 'none';
+            document.getElementById('appContainer').classList.remove('active');
+            
+            // Force light theme for auth pages
+            document.documentElement.setAttribute('data-theme', 'light');
+            currentTheme = 'light';
+            updateThemeIcon();
+        }
+
+        function showRoleSelection() {
+            document.getElementById('authContainer').style.display = 'none';
+            document.getElementById('roleSelectionContainer').style.display = 'flex';
+            document.getElementById('appContainer').classList.remove('active');
+        }
+
+        function showApp() {
+            document.getElementById('authContainer').style.display = 'none';
+            document.getElementById('roleSelectionContainer').style.display = 'none';
+            document.getElementById('appContainer').classList.add('active');
+            
+            // Update user info in sidebar
+            document.getElementById('userName').textContent = currentUser.name;
+            document.getElementById('userRole').textContent = currentUser.role.charAt(0).toUpperCase() + currentUser.role.slice(1);
+            document.getElementById('userAvatar').textContent = currentUser.role === 'doctor' ? '👨‍⚕️' : '👤';
+            
+            // Initialize app
+            initializeApp();
+        }
+
+        function showSignupForm() {
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('signupForm').style.display = 'block';
+            document.getElementById('showSignup').style.display = 'none';
+            document.getElementById('showLogin').style.display = 'block';
+        }
+
+        function showLoginForm() {
+            document.getElementById('loginForm').style.display = 'block';
+            document.getElementById('signupForm').style.display = 'none';
+            document.getElementById('showSignup').style.display = 'block';
+            document.getElementById('showLogin').style.display = 'none';
+        }
+
+        function handleLogin() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Simulate login (in real app, this would be an API call)
+            const users = JSON.parse(localStorage.getItem('healthify-users') || '[]');
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('healthify-user', JSON.stringify(user));
+                
+                if (user.role) {
+                    showApp();
+                    showToast('Login successful!');
+                } else {
+                    showRoleSelection();
+                    showToast('Please select your role');
+                }
+            } else {
+                showError('loginError', 'Invalid email or password');
+            }
+        }
+
+        function handleSignup() {
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('signupConfirmPassword').value;
+            
+            // Validate passwords match
+            if (password !== confirmPassword) {
+                showError('signupError', 'Passwords do not match');
+                return;
+            }
+            
+            // Simulate signup (in real app, this would be an API call)
+            const users = JSON.parse(localStorage.getItem('healthify-users') || '[]');
+            
+            // Check if user already exists
+            if (users.find(u => u.email === email)) {
+                showError('signupError', 'Email already registered');
+                return;
+            }
+            
+            // Create new user
+            const newUser = {
+                id: Date.now(),
+                name: name,
+                email: email,
+                password: password,
+                role: null,
+                createdAt: new Date().toISOString()
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('healthify-users', JSON.stringify(users));
+            
+            currentUser = newUser;
+            localStorage.setItem('healthify-user', JSON.stringify(newUser));
+            
+            showRoleSelection();
+            showToast('Account created successfully!');
+        }
+
+        function selectRole(role) {
+            selectedRole = role;
+            
+            // Update UI
+            document.querySelectorAll('.role-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            event.currentTarget.classList.add('selected');
+            
+            // Enable continue button
+            document.getElementById('continueButton').disabled = false;
+        }
+
+        function completeRegistration() {
+            if (selectedRole && currentUser) {
+                currentUser.role = selectedRole;
+                
+                // Update user in storage
+                const users = JSON.parse(localStorage.getItem('healthify-users') || '[]');
+                const userIndex = users.findIndex(u => u.id === currentUser.id);
+                if (userIndex !== -1) {
+                    users[userIndex] = currentUser;
+                    localStorage.setItem('healthify-users', JSON.stringify(users));
+                }
+                
+                localStorage.setItem('healthify-user', JSON.stringify(currentUser));
+                
+                showApp();
+                showToast(`Welcome, ${currentUser.name}!`);
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('healthify-user');
+            currentUser = null;
+            selectedRole = null;
+            showAuthPage();
+            showToast('Logged out successfully');
+        }
+
+        function showError(elementId, message) {
+            const errorElement = document.getElementById(elementId);
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+            
+            // Hide after 5 seconds
+            setTimeout(() => {
+                errorElement.style.display = 'none';
+            }, 5000);
+        }
+
+        // Theme Management
+        function checkThemePreference() {
+            const savedTheme = localStorage.getItem('healthify-theme');
+            if (savedTheme) {
+                currentTheme = savedTheme;
+                document.documentElement.setAttribute('data-theme', currentTheme);
+                updateThemeIcon();
+            } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                currentTheme = 'dark';
+                document.documentElement.setAttribute('data-theme', currentTheme);
+                updateThemeIcon();
+            }
+        }
+
+        function toggleTheme() {
+            currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            localStorage.setItem('healthify-theme', currentTheme);
+            updateThemeIcon();
+            showToast(`Switched to ${currentTheme} mode`);
+        }
+
+        function updateThemeIcon() {
+            const themeIcon = document.getElementById('themeIcon');
+            if (currentTheme === 'light') {
+                themeIcon.className = 'fas fa-moon';
+            } else {
+                themeIcon.className = 'fas fa-sun';
+            }
+        }
+
+        // Settings Management
+        function loadSettings() {
+            const savedAutoSpeak = localStorage.getItem('healthify-auto-speak');
+            if (savedAutoSpeak !== null) {
+                autoSpeak = savedAutoSpeak === 'true';
+                document.getElementById('autoSpeakToggle').classList.toggle('active', autoSpeak);
+            }
+
+            const savedSaveHistory = localStorage.getItem('healthify-save-history');
+            if (savedSaveHistory !== null) {
+                saveHistory = savedSaveHistory === 'true';
+                document.getElementById('saveHistoryToggle').classList.toggle('active', saveHistory);
+            }
+
+            const savedCollectAnalytics = localStorage.getItem('healthify-collect-analytics');
+            if (savedCollectAnalytics !== null) {
+                collectAnalytics = savedCollectAnalytics === 'true';
+                document.getElementById('collectAnalyticsToggle').classList.toggle('active', collectAnalytics);
+            }
+
+            const savedVoiceSpeed = localStorage.getItem('healthify-voice-speed');
+            if (savedVoiceSpeed) {
+                document.getElementById('voiceSpeed').value = savedVoiceSpeed;
+            }
+        }
+
+        function toggleSettings() {
+            const settingsPanel = document.getElementById('settingsPanel');
+            settingsPanel.classList.toggle('show');
+        }
+
+        function toggleAutoSpeak() {
+            autoSpeak = !autoSpeak;
+            document.getElementById('autoSpeakToggle').classList.toggle('active');
+            localStorage.setItem('healthify-auto-speak', autoSpeak);
+        }
+
+        function toggleSaveHistory() {
+            saveHistory = !saveHistory;
+            document.getElementById('saveHistoryToggle').classList.toggle('active');
+            localStorage.setItem('healthify-save-history', saveHistory);
+            
+            if (!saveHistory) {
+                showToast('Chat history will not be saved');
+            } else {
+                showToast('Chat history will be saved');
+            }
+        }
+
+        function toggleCollectAnalytics() {
+            collectAnalytics = !collectAnalytics;
+            document.getElementById('collectAnalyticsToggle').classList.toggle('active');
+            localStorage.setItem('healthify-collect-analytics', collectAnalytics);
+            
+            if (!collectAnalytics) {
+                showToast('Analytics collection disabled');
+            } else {
+                showToast('Analytics collection enabled');
+            }
+        }
+
+        // Toast Notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Initialize App
+        function initializeApp() {
+            // Set initial timestamp
+            document.getElementById('initialTime').textContent = new Date().toLocaleTimeString();
+            
+            // Initialize speech recognition
+            initializeSpeechRecognition();
+            
+            // Initialize speech synthesis
+            initializeSpeechSynthesis();
+
+            // Add initial bot message to history
+            chatHistory.push({
+                sender: 'bot',
+                text: "Hello! I'm HealthNova, your AI healthcare assistant. I'm here to provide general health guidance and answer your medical questions. How can I help you today?",
+                timestamp: new Date(),
+                severity: 'low',
+                category: 'General'
+            });
+        }
+
+        // Speech Recognition Setup
+        function initializeSpeechRecognition() {
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                const SpeechRecognition = window.webkitSpeechRecognition || window.SpeechRecognition;
+                recognition = new SpeechRecognition();
+                recognition.continuous = false;
+                recognition.interimResults = false;
+                recognition.lang = 'en-US';
+
+                recognition.onresult = function(event) {
+                    const transcript = event.results[0][0].transcript;
+                    document.getElementById('messageInput').value = transcript;
+                    stopListening();
+                };
+
+                recognition.onerror = function(event) {
+                    console.error('Speech recognition error:', event.error);
+                    stopListening();
+                    showToast('Speech recognition error. Please try again.');
+                };
+
+                recognition.onend = function() {
+                    stopListening();
+                };
+            }
+        }
+
+        // Speech Synthesis Setup
+        let voices = [];
+        let femaleVoice = null;
+
+        function initializeSpeechSynthesis() {
+            if ('speechSynthesis' in window) {
+                function loadVoices() {
+                    voices = speechSynthesis.getVoices();
+                    femaleVoice = voices.find(voice => 
+                        voice.name.toLowerCase().includes('female') ||
+                        voice.name.toLowerCase().includes('woman') ||
+                        voice.name.toLowerCase().includes('zira') ||
+                        voice.name.toLowerCase().includes('samantha')
+                    ) || voices.find(voice => voice.lang.startsWith('en'));
+                }
+
+                speechSynthesis.onvoiceschanged = loadVoices;
+                loadVoices();
+            }
+        }
+
+        // Navigation Functions
+        function showPage(pageId) {
+            // Update navigation
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.closest('.nav-item').classList.add('active');
+
+            // Update pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+
+            currentPage = pageId;
+
+            // Load specific page content
+            if (pageId === 'history') {
+                loadHistory();
+            }
+
+            // Close sidebar on mobile
+            if (window.innerWidth <= 768) {
+                closeSidebar();
+            }
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('overlay');
+            
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('show');
+        }
+
+        function closeSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('overlay');
+            
+            sidebar.classList.remove('open');
+            overlay.classList.remove('show');
+        }
+
+        // Close sidebar when clicking overlay
+        document.getElementById('overlay').addEventListener('click', closeSidebar);
+
+        // Chat Functions
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const messageText = input.value.trim();
+            
+            if (!messageText) return;
+
+            addMessage(messageText, 'user');
+            input.value = '';
+
+            if (saveHistory) {
+                chatHistory.push({
+                    sender: 'user',
+                    text: messageText,
+                    timestamp: new Date()
+                });
+            }
+            
+            if (collectAnalytics) {
+                recordAnalytics(messageText);
+            }
+
+            showTypingIndicator();
+            
+            // Simulate bot response
+            setTimeout(() => {
+                hideTypingIndicator();
+                
+                // Generate response based on message
+                let response = "";
+                let severity = "low";
+                let category = "General";
+                
+                const lowerMessage = messageText.toLowerCase();
+                
+                if (lowerMessage.includes("emergency") || lowerMessage.includes("chest pain") || lowerMessage.includes("can't breathe")) {
+                    response = "This sounds like a medical emergency. Please call 911 or go to the nearest emergency room immediately. If you're with someone experiencing these symptoms, stay with them and monitor their breathing and consciousness until help arrives.";
+                    severity = "high";
+                    category = "Emergency";
+                } else if (lowerMessage.includes("fever") || lowerMessage.includes("headache")) {
+                    response = "Fever and headache can be symptoms of various conditions. Make sure to rest, stay hydrated, and monitor your temperature. If your fever is above 103°F (39.4°C) or lasts more than three days, or if your headache is severe and accompanied by neck stiffness, seek medical attention.";
+                    severity = "medium";
+                    category = "Symptoms";
+                } else if (lowerMessage.includes("stress") || lowerMessage.includes("anxiety")) {
+                    response = "Managing stress and anxiety is important for your overall health. Try deep breathing exercises, regular physical activity, and adequate sleep. Consider mindfulness meditation or speaking with a mental health professional if these feelings persist or interfere with daily activities.";
+                    severity = "medium";
+                    category = "Mental Health";
+                } else if (lowerMessage.includes("diet") || lowerMessage.includes("nutrition") || lowerMessage.includes("eat")) {
+                    response = "A balanced diet is key to good health. Focus on whole foods like fruits, vegetables, lean proteins, and whole grains. Limit processed foods, added sugars, and excessive salt. Stay hydrated by drinking plenty of water throughout the day.";
+                    severity = "low";
+                    category = "Nutrition";
+                } else if (lowerMessage.includes("exercise") || lowerMessage.includes("fitness") || lowerMessage.includes("workout")) {
+                    response = "Regular exercise offers numerous health benefits. Aim for at least 150 minutes of moderate aerobic activity or 75 minutes of vigorous activity each week, plus strength training twice a week. Always start slowly if you're new to exercise and consult your doctor before beginning a new fitness program.";
+                    severity = "low";
+                    category = "Exercise";
+                } else if (lowerMessage.includes("sleep") || lowerMessage.includes("insomnia")) {
+                    response = "Good sleep is essential for health. Aim for 7-9 hours per night. Establish a regular sleep schedule, create a comfortable sleep environment, and avoid screens before bedtime. If you consistently have trouble sleeping, consider speaking with a healthcare provider.";
+                    severity = "medium";
+                    category = "Sleep";
+                } else {
+                    response = "Thank you for your question. While I can provide general health information, remember that I'm not a substitute for professional medical advice. For specific concerns about your health, please consult with a qualified healthcare provider who can give you personalized guidance based on your individual health needs.";
+                    severity = "low";
+                    category = "General";
+                }
+                
+                // Add bot message
+                addBotMessage(response, severity, category);
+
+                // Add to history
+                if (saveHistory) {
+                    chatHistory.push({
+                        sender: 'bot',
+                        text: response,
+                        timestamp: new Date(),
+                        severity: severity,
+                        category: category
+                    });
+                }
+            }, 1500);
+        }
+
+        function sendSuggestion(text) {
+            document.getElementById('messageInput').value = text;
+            sendMessage();
+        }
+
+        function addMessage(text, sender) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+
+            const avatar = sender === 'user' ? '👤' : '🤖';
+            const time = new Date().toLocaleTimeString();
+
+            messageDiv.innerHTML = `
+                <div class="message-avatar">${avatar}</div>
+                <div class="message-content">
+                    ${sender === 'bot' ? `
+                        <button class="speak-button" onclick="speakMessage(this)" title="Speak"><i class="fas fa-volume-up"></i></button>
+                        <button class="copy-button" onclick="copyMessage(this)" title="Copy"><i class="fas fa-copy"></i></button>
+                    ` : ''}
+                    <div class="message-text">${text}</div>
+                    <div class="message-time">${time}</div>
+                </div>
+            `;
+
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function addBotMessage(text, severity = 'low', category = 'General') {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message bot';
+
+            const time = new Date().toLocaleTimeString();
+            const severityClass = `severity-${severity}`;
+
+            messageDiv.innerHTML = `
+                <div class="message-avatar">🤖</div>
+                <div class="message-content">
+                    <button class="speak-button" onclick="speakMessage(this)" title="Speak"><i class="fas fa-volume-up"></i></button>
+                    <button class="copy-button" onclick="copyMessage(this)" title="Copy"><i class="fas fa-copy"></i></button>
+                    <div class="message-text">${text}</div>
+                    <div class="message-time">${time}</div>
+                    <div class="severity-badge ${severityClass}">${category}</div>
+                </div>
+            `;
+
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            // Speak the response if auto-speak is enabled
+            if (autoSpeak) {
+                speakText(text);
+            }
+        }
+
+        function showTypingIndicator() {
+            const chatMessages = document.getElementById('chatMessages');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message bot';
+            typingDiv.id = 'typingIndicator';
+
+            typingDiv.innerHTML = `
+                <div class="message-avatar">🤖</div>
+                <div class="typing-indicator">
+                    <div class="typing-dots">
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                    </div>
+                </div>
+            `;
+
+            chatMessages.appendChild(typingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function hideTypingIndicator() {
+            const typingIndicator = document.getElementById('typingIndicator');
+            if (typingIndicator) {
+                typingIndicator.remove();
+            }
+        }
+
+        // Clear Chat Function
+        function clearChat() {
+            if (confirm('Are you sure you want to clear the chat history? This action cannot be undone.')) {
+                const chatMessages = document.getElementById('chatMessages');
+                chatMessages.innerHTML = `
+                    <div class="message bot">
+                        <div class="message-avatar">🤖</div>
+                        <div class="message-content">
+                            <button class="speak-button" onclick="speakMessage(this)" title="Speak"><i class="fas fa-volume-up"></i></button>
+                            <button class="copy-button" onclick="copyMessage(this)" title="Copy"><i class="fas fa-copy"></i></button>
+                            <div class="message-text">
+                                Hello! I'm HealthNova, your AI healthcare assistant. I'm here to provide general health guidance and answer your medical questions. How can I help you today?
+                            </div>
+                            <div class="message-time">${new Date().toLocaleTimeString()}</div>
+                            <div class="severity-badge severity-low">General</div>
+                        </div>
+                    </div>
+                `;
+                
+                // Reset chat history
+                chatHistory = [{
+                    sender: 'bot',
+                    text: "Hello! I'm HealthNova, your AI healthcare assistant. I'm here to provide general health guidance and answer your medical questions. How can I help you today?",
+                    timestamp: new Date(),
+                    severity: 'low',
+                    category: 'General'
+                }];
+                
+                showToast('Chat history cleared');
+            }
+        }
+
+        // Voice Functions
+        function toggleVoiceInput() {
+            if (!recognition) {
+                showToast('Speech recognition is not supported in your browser.');
+                return;
+            }
+
+            if (isListening) {
+                stopListening();
+            } else {
+                startListening();
+            }
+        }
+
+        function startListening() {
+            if (recognition) {
+                isListening = true;
+                const voiceButton = document.getElementById('voiceButton');
+                voiceButton.classList.add('listening');
+                voiceButton.innerHTML = '<i class="fas fa-stop"></i>';
+                recognition.start();
+                showToast('Listening...');
+            }
+        }
+
+        function stopListening() {
+            if (recognition) {
+                isListening = false;
+                const voiceButton = document.getElementById('voiceButton');
+                voiceButton.classList.remove('listening');
+                voiceButton.innerHTML = '<i class="fas fa-microphone"></i>';
+                recognition.stop();
+            }
+        }
+
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                // Cancel any ongoing speech
+                speechSynthesis.cancel();
+                
+                const utterance = new SpeechSynthesisUtterance(text);
+                const voiceSpeed = parseFloat(document.getElementById('voiceSpeed').value);
+                utterance.rate = voiceSpeed;
+                utterance.pitch = 1;
+                utterance.volume = 0.8;
+                
+                if (femaleVoice) {
+                    utterance.voice = femaleVoice;
+                }
+                
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        function speakMessage(button) {
+            const messageContent = button.closest('.message-content');
+            const messageText = messageContent.querySelector('.message-text').textContent;
+            speakText(messageText);
+        }
+
+        function copyMessage(button) {
+            const messageContent = button.closest('.message-content');
+            const messageText = messageContent.querySelector('.message-text').textContent;
+            
+            navigator.clipboard.writeText(messageText).then(() => {
+                showToast('Message copied to clipboard');
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+                showToast('Failed to copy message');
+            });
+        }
+
+        // History Functions
+        function loadHistory() {
+            const historyList = document.getElementById('historyList');
+            historyList.innerHTML = '';
+
+            if (chatHistory.length === 0) {
+                historyList.innerHTML = '<div class="history-item"><div class="history-text">No chat history available yet. Start a conversation to see your history here.</div></div>';
+                return;
+            }
+
+            chatHistory.forEach((item, index) => {
+                const historyItem = document.createElement('div');
+                historyItem.className = 'history-item';
+                
+                const senderIcon = item.sender === 'user' ? '👤' : '🤖';
+                const senderName = item.sender === 'user' ? 'You' : 'HealthNova';
+                
+                historyItem.innerHTML = `
+                    <div class="history-header">
+                        <div class="history-sender">
+                            ${senderIcon} ${senderName}
+                            ${item.category ? `<span class="severity-badge severity-${item.severity}">${item.category}</span>` : ''}
+                        </div>
+                        <div class="history-time">${item.timestamp.toLocaleString()}</div>
+                    </div>
+                    <div class="history-text">${item.text}</div>
+                `;
+                
+                historyList.appendChild(historyItem);
+            });
+        }
+
+        function filterHistory() {
+            const searchTerm = document.getElementById('searchBox').value.toLowerCase();
+            const historyItems = document.querySelectorAll('.history-item');
+            
+            historyItems.forEach(item => {
+                const text = item.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        function exportHistory() {
+            if (chatHistory.length === 0) {
+                showToast('No chat history to export.');
+                return;
+            }
+
+            const exportData = chatHistory.map(item => 
+                `[${item.timestamp.toLocaleString()}] ${item.sender.toUpperCase()}: ${item.text}`
+            ).join('\n\n');
+
+            const blob = new Blob([exportData], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `healthify-chat-${new Date().toISOString().split('T')[0]}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showToast('Chat history exported successfully');
+        }
+
+        // Analytics Functions
+        function recordAnalytics(query) {
+            // Determine category based on query
+            let category = 'General';
+            const lowerQuery = query.toLowerCase();
+            
+            if (lowerQuery.includes('chest pain') || lowerQuery.includes('heart attack') || 
+                lowerQuery.includes('can\'t breathe') || lowerQuery.includes('severe pain') ||
+                lowerQuery.includes('emergency') || lowerQuery.includes('bleeding heavily')) {
+                category = 'Emergency';
+            } else if (lowerQuery.includes('fever')) {
+                category = 'Symptoms';
+            } else if (lowerQuery.includes('cough') || lowerQuery.includes('cold')) {
+                category = 'Respiratory';
+            } else if (lowerQuery.includes('headache')) {
+                category = 'Neurological';
+            } else if (lowerQuery.includes('stomach') || lowerQuery.includes('nausea') || lowerQuery.includes('vomiting') || lowerQuery.includes('diarrhea')) {
+                category = 'Digestive';
+            } else if (lowerQuery.includes('stress') || lowerQuery.includes('anxiety')) {
+                category = 'Mental Health';
+            } else if (lowerQuery.includes('diet') || lowerQuery.includes('nutrition') || lowerQuery.includes('eat')) {
+                category = 'Lifestyle';
+            } else if (lowerQuery.includes('exercise') || lowerQuery.includes('fitness') || lowerQuery.includes('workout')) {
+                category = 'Lifestyle';
+            } else if (lowerQuery.includes('sleep') || lowerQuery.includes('insomnia')) {
+                category = 'Lifestyle';
+            } else if (lowerQuery.includes('pain') || lowerQuery.includes('ache')) {
+                category = 'Musculoskeletal';
+            }
+
+            // Add to analytics
+            searchAnalytics.push({
+                query: query,
+                category: category,
+                timestamp: new Date(),
+                userId: currentUser ? currentUser.id : null,
+                userRole: currentUser ? currentUser.role : null
+            });
+        }
+
+        // Responsive handling
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                closeSidebar();
+            }
+        });
+    </script>
+</body>
+</html>
